@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - FoodRescue Admin</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f5; margin: 0; }
+        .navbar {
+            background: #2e7d32; color: #fff; padding: 15px 30px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .navbar h1 { margin: 0; font-size: 20px; }
+        .navbar a {
+            color: #fff; text-decoration: none; background: #1b5e20;
+            padding: 8px 14px; border-radius: 5px; font-size: 14px; margin-left: 6px;
+        }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px; margin-bottom: 20px;
+        }
+        .stat-card {
+            background: #fff; padding: 18px; border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center;
+        }
+        .stat-card h3 { margin: 0; font-size: 26px; color: #2e7d32; }
+        .stat-card p { margin: 6px 0 0; color: #555; font-size: 13px; }
+        .card {
+            background: #fff; padding: 22px; border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px; overflow-x: auto;
+        }
+        h2 { margin-top: 0; color: #2e7d32; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e0e0e0; }
+        th { background: #f1f8e9; color: #2e7d32; }
+        .actions { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+        .btn {
+            background: #2e7d32; color: #fff; text-decoration: none;
+            padding: 9px 14px; border-radius: 6px; font-size: 14px; border: none; cursor: pointer;
+        }
+        .btn-secondary { background: #455a64; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>FoodRescue — Reports (Module 12)</h1>
+        <div>
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="actions">
+            <a class="btn" href="{{ url_for('export_reports_csv') }}">Export Donations CSV</a>
+            <button class="btn btn-secondary" type="button" onclick="window.print()">Print / Save PDF</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><h3>{{ summary.total_donations }}</h3><p>Total Donations</p></div>
+            <div class="stat-card"><h3>{{ summary.total_quantity }}</h3><p>Total Quantity</p></div>
+            <div class="stat-card"><h3>{{ summary.available_donations }}</h3><p>Available</p></div>
+            <div class="stat-card"><h3>{{ summary.claimed_donations }}</h3><p>Claimed</p></div>
+            <div class="stat-card"><h3>{{ summary.collected_requests }}</h3><p>Collected Requests</p></div>
+            <div class="stat-card"><h3>{{ summary.verified_orgs }}</h3><p>Verified Orgs</p></div>
+        </div>
+
+        <div class="card">
+            <h2>Donations by Category</h2>
+            <table>
+                <thead>
+                    <tr><th>Category</th><th>Donations</th><th>Total Quantity</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in by_category %}
+                    <tr>
+                        <td>{{ row.category }}</td>
+                        <td>{{ row.donation_count }}</td>
+                        <td>{{ row.total_quantity }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3">No donation data yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Requests by Status</h2>
+            <table>
+                <thead>
+                    <tr><th>Status</th><th>Requests</th><th>Total Requested Qty</th></tr>
+                </thead>
+                <tbody>
+                    {% for row in by_request_status %}
+                    <tr>
+                        <td>{{ row.request_status }}</td>
+                        <td>{{ row.count }}</td>
+                        <td>{{ row.total_requested_qty }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="3">No request data yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Top Donors</h2>
+            <table>
+                <thead>
+                    <tr><th>Donor</th><th>Email</th><th>Donations</th><th>Total Quantity</th></tr>
+                </thead>
+                <tbody>
+                    {% for d in top_donors %}
+                    <tr>
+                        <td>{{ d.donor_name }}</td>
+                        <td>{{ d.email }}</td>
+                        <td>{{ d.donation_count }}</td>
+                        <td>{{ d.total_quantity }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4">No donor statistics yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

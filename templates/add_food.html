@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Food Donation - FoodRescue</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f5;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background: #2e7d32;
+            color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar h1 {
+            margin: 0;
+            font-size: 20px;
+        }
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            background: #1b5e20;
+            padding: 8px 14px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-left: 8px;
+        }
+        .navbar a:hover {
+            background: #144618;
+        }
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .card {
+            background: #fff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            margin-top: 0;
+            color: #2e7d32;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 11px;
+            background: #2e7d32;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #256628;
+        }
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+        .error {
+            background: #fdecea;
+            color: #b71c1c;
+        }
+        .success {
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>FoodRescue — Add Food</h1>
+        <div>
+            <a href="/donor">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Post a Food Donation</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/add_food">
+                <label for="food_name">Food Name</label>
+                <input type="text" id="food_name" name="food_name" required placeholder="e.g., Fresh Bread Loaves">
+
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="Bakery">Bakery</option>
+                    <option value="Cooked Meals">Cooked Meals</option>
+                    <option value="Fruits & Vegetables">Fruits & Vegetables</option>
+                    <option value="Dairy">Dairy</option>
+                    <option value="Packaged Goods">Packaged Goods</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="quantity">Quantity (servings or items)</label>
+                <input type="number" id="quantity" name="quantity" required min="1" placeholder="e.g., 20">
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Brief details about the food"></textarea>
+
+                <label for="pickup_location">Pickup Location</label>
+                <input type="text" id="pickup_location" name="pickup_location" required placeholder="e.g., Sector F-7, Islamabad">
+
+                <label for="pickup_deadline">Pickup Deadline</label>
+                <input type="datetime-local" id="pickup_deadline" name="pickup_deadline" required>
+
+                <label for="storage_details">Storage Details</label>
+                <input type="text" id="storage_details" name="storage_details" placeholder="e.g., Keep refrigerated">
+
+                <button type="submit">Submit Donation</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

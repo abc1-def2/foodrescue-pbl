@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodRescue — Share Surplus, Fight Hunger</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f6f9f6;
+            color: #1f2d1f;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #e3ece3;
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1b5e20;
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .btn-nav {
+            padding: 9px 20px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .btn-outline {
+            color: #2e7d32;
+            border: 1.5px solid #2e7d32;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: #e8f5e9;
+        }
+        .btn-primary {
+            background: #2e7d32;
+            color: #ffffff;
+            border: 1.5px solid #2e7d32;
+        }
+        .btn-primary:hover {
+            background: #1b5e20;
+            border-color: #1b5e20;
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section with Food-Themed Gradient & Pattern */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 85% 20%, rgba(255, 213, 79, 0.28), transparent 40%),
+                radial-gradient(circle at 15% 85%, rgba(129, 199, 132, 0.35), transparent 45%),
+                linear-gradient(135deg, #1b5e20 0%, #2e7d32 55%, #388e3c 100%);
+            color: #ffffff;
+            padding: 80px 6% 90px;
+        }
+        .hero-inner {
+            max-width: 1150px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+        }
+        .pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #f1f8e9;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .hero h1 {
+            font-size: 46px;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            letter-spacing: -0.5px;
+        }
+        .hero h1 span {
+            color: #ffe082;
+        }
+        .hero p {
+            font-size: 18px;
+            color: #e8f5e9;
+            margin-bottom: 30px;
+            max-width: 540px;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .btn-hero-main {
+            background: #ffca28;
+            color: #1b3a1d;
+            padding: 14px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+        }
+        .btn-hero-main:hover {
+            transform: translateY(-2px);
+            background: #ffd54f;
+        }
+        .btn-hero-ghost {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            padding: 14px 28px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.2s ease;
+        }
+        .btn-hero-ghost:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* Aesthetic Illustration Card */
+        .hero-visual {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 24px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+            text-align: center;
+        }
+        .hero-visual svg {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            display: block;
+            margin: 0 auto 12px;
+        }
+        .visual-caption {
+            font-size: 14px;
+            color: #f1f8e9;
+            font-weight: 500;
+        }
+
+        /* Optional real background photo overlay (uncomment below if you add static/hero-food.jpg)
+        .hero {
+            background:
+                linear-gradient(135deg, rgba(27, 94, 32, 0.88), rgba(46, 125, 50, 0.78)),
+                url("{{ url_for('static', filename='hero-food.jpg') }}") center/cover no-repeat;
+        }
+        */
+
+        /* How It Works Section */
+        .section {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 70px 6%;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+        .section-header h2 {
+            font-size: 32px;
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+        .section-header p {
+            color: #556b56;
+            font-size: 16px;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .step-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px 26px;
+            box-shadow: 0 8px 24px rgba(27, 94, 32, 0.06);
+            border: 1px solid #e7efe7;
+            transition: transform 0.2s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-4px);
+        }
+        .icon-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 18px;
+        }
+        .step-card h3 {
+            font-size: 19px;
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+        .step-card p {
+            font-size: 14.5px;
+            color: #556b56;
+        }
+
+        /* Call-to-action strip */
+        .cta-band {
+            background: #e8f5e9;
+            border-radius: 22px;
+            padding: 44px 36px;
+            text-align: center;
+            margin: 0 6% 70px;
+            max-width: 1150px;
+        }
+        @media (min-width: 1200px) {
+            .cta-band {
+                margin: 0 auto 70px;
+            }
+        }
+        .cta-band h2 {
+            color: #1b5e20;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .cta-band p {
+            color: #466047;
+            margin-bottom: 22px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1b3a1d;
+            color: #cfe3d0;
+            text-align: center;
+            padding: 22px 6%;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 820px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <span>🥗</span> FoodRescue
+        </a>
+        <div class="nav-links">
+            <a href="/login" class="btn-nav btn-outline">Login</a>
+            <a href="/register" class="btn-nav btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <span class="pill">🌱 Reducing Waste • Feeding Communities</span>
+                <h1>Turn Surplus Food into <span>Shared Meals</span></h1>
+                <p>
+                    FoodRescue connects generous donors, bakeries, and restaurants with local charities in real time—making it simple to list, discover, and claim fresh food before it goes to waste.
+                </p>
+                <div class="hero-actions">
+                    <a href="/register" class="btn-hero-main">Join as Donor or Charity</a>
+                    <a href="/login" class="btn-hero-ghost">Sign In</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <!-- Clean inline SVG food-basket illustration -->
+                <svg viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fresh food basket illustration">
+                    <!-- Soft backdrop glow -->
+                    <circle cx="180" cy="145" r="108" fill="#FFFFFF" fill-opacity="0.14"/>
+                    <!-- Leaves -->
+                    <path d="M98 118C74 90 92 56 126 66C136 96 122 118 98 118Z" fill="#A5D6A7"/>
+                    <path d="M258 118C282 88 264 56 232 68C222 96 236 118 258 118Z" fill="#81C784"/>
+                    <!-- Bread loaf -->
+                    <path d="M112 132C112 96 142 78 178 78C214 78 244 96 244 132V150H112V132Z" fill="#FFB74D"/>
+                    <path d="M148 92C154 102 156 110 154 118" stroke="#E65100" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M180 86C186 96 188 104 186 112" stroke="#E65100" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                    <path d="M210 94C214 102 215 110 214 116" stroke="#E65100" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                    <!-- Apple -->
+                    <circle cx="116" cy="140" r="24" fill="#EF5350"/>
+                    <path d="M116 116C116 107 122 102 128 102" stroke="#5D4037" stroke-width="4" stroke-linecap="round"/>
+                    <ellipse cx="129" cy="109" rx="9" ry="5" transform="rotate(-20 129 109)" fill="#66BB6A"/>
+                    <!-- Orange -->
+                    <circle cx="242" cy="142" r="22" fill="#FFA726"/>
+                    <circle cx="234" cy="134" r="4" fill="#FFE0B2" opacity="0.7"/>
+                    <!-- Basket body -->
+                    <path d="M78 148H282L258 228C255 237 247 243 238 243H122C113 243 105 237 102 228L78 148Z" fill="#F5F5DC"/>
+                    <rect x="70" y="142" width="220" height="18" rx="9" fill="#FFFFFF"/>
+                    <!-- Basket weave lines -->
+                    <path d="M104 182H256M114 210H246" stroke="#D7CCC8" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M138 160L148 240M180 160V242M222 160L212 240" stroke="#D7CCC8" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Heart badge -->
+                    <circle cx="272" cy="212" r="24" fill="#FFCA28"/>
+                    <path d="M272 223L260 211C256 207 256 201 260 198C264 195 269 197 272 201C275 197 280 195 284 198C288 201 288 207 284 211L272 223Z" fill="#1B5E20"/>
+                </svg>
+                <div class="visual-caption">Fresh donations matched with local charities in minutes</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>How FoodRescue Works</h2>
+            <p>Three simple steps from surplus kitchen shelves to families in need.</p>
+        </div>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="icon-circle">🍞</div>
+                <h3>1. Post Surplus Food</h3>
+                <p>Donors list available meals, bakery items, or produce with quantity, pickup location, and deadline.</p>
+            </div>
+            <div class="step-card">
+                <div class="icon-circle">🔍</div>
+                <h3>2. Search & Request</h3>
+                <p>Charities browse live listings, filter by category or location, and request the exact quantity they need.</p>
+            </div>
+            <div class="step-card">
+                <div class="icon-circle">🤝</div>
+                <h3>3. Approve & Pick Up</h3>
+                <p>Donors approve requests with one click while inventory updates automatically—zero double-booking.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-band">
+        <h2>Ready to make a difference?</h2>
+        <p>Create a free Donor or Charity account and start rescuing food today.</p>
+        <a href="/register" class="btn-nav btn-primary" style="padding: 12px 28px; font-size: 15px;">Create Your Account</a>
+    </div>
+
+    <footer>
+        &copy; 2026 FoodRescue &mdash; Building a world with less waste and fuller plates.
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — FoodRescue</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background: #f4f7f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .auth-wrapper {
+            width: 100%;
+            max-width: 960px;
+            background: #ffffff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(27, 94, 32, 0.12);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        /* Left visual panel */
+        .auth-visual {
+            background:
+                radial-gradient(circle at 80% 20%, rgba(255, 213, 79, 0.28), transparent 45%),
+                radial-gradient(circle at 20% 85%, rgba(129, 199, 132, 0.35), transparent 50%),
+                linear-gradient(145deg, #1b5e20 0%, #2e7d32 60%, #388e3c 100%);
+            color: #ffffff;
+            padding: 48px 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+        .visual-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            align-self: flex-start;
+        }
+        .auth-visual svg {
+            width: 100%;
+            max-width: 240px;
+            margin: 24px auto;
+            display: block;
+        }
+        .auth-visual h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+        .auth-visual h2 span {
+            color: #ffe082;
+        }
+        .auth-visual p {
+            color: #e8f5e9;
+            font-size: 14.5px;
+            line-height: 1.5;
+        }
+
+        /* Right form panel */
+        .auth-form {
+            padding: 48px 42px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .auth-form h1 {
+            font-size: 28px;
+            color: #1b5e20;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            color: #5c6f5d;
+            font-size: 14.5px;
+            margin-bottom: 24px;
+        }
+        .message {
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+        .success {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #c8e6c9;
+        }
+        .error {
+            background: #fdecea;
+            color: #b71c1c;
+            border: 1px solid #f5c6cb;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #2c3e2d;
+            margin-bottom: 6px;
+        }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #d5e0d6;
+            border-radius: 10px;
+            font-size: 14.5px;
+            background: #fafcfa;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus {
+            outline: none;
+            border-color: #2e7d32;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+        }
+        .btn-submit {
+            width: 100%;
+            margin-top: 8px;
+            padding: 13px;
+            background: #2e7d32;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .btn-submit:hover {
+            background: #1b5e20;
+            transform: translateY(-1px);
+        }
+        .auth-footer {
+            margin-top: 22px;
+            text-align: center;
+            font-size: 14px;
+            color: #556b56;
+        }
+        .auth-footer a {
+            color: #2e7d32;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 760px) {
+            .auth-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .auth-visual {
+                padding: 32px 24px;
+            }
+            .auth-visual svg {
+                max-width: 160px;
+            }
+            .auth-form {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-visual">
+            <a href="/" class="visual-brand"><span>🥗</span> FoodRescue</a>
+            <div>
+                <svg viewBox="0 0 300 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fresh food illustration">
+                    <circle cx="150" cy="110" r="88" fill="#FFFFFF" fill-opacity="0.14"/>
+                    <path d="M90 120C90 88 116 70 150 70C184 70 210 88 210 120V136H90V120Z" fill="#FFB74D"/>
+                    <path d="M126 84C131 93 133 101 131 108" stroke="#E65100" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+                    <path d="M152 80C157 89 159 97 157 104" stroke="#E65100" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+                    <path d="M178 86C182 94 183 101 182 107" stroke="#E65100" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+                    <circle cx="96" cy="126" r="20" fill="#EF5350"/>
+                    <circle cx="204" cy="128" r="18" fill="#FFA726"/>
+                    <path d="M64 134H236L216 196C213 203 207 208 199 208H101C93 208 87 203 84 196L64 134Z" fill="#F5F5DC"/>
+                    <rect x="58" y="128" width="184" height="15" rx="7.5" fill="#FFFFFF"/>
+                    <path d="M88 164H212M96 186H204" stroke="#D7CCC8" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+                <h2>Welcome Back to <span>FoodRescue</span></h2>
+                <p>Every login helps connect surplus meals with families who need them most.</p>
+            </div>
+            <div></div>
+        </div>
+
+        <div class="auth-form">
+            <h1>Sign In</h1>
+            <p class="subtitle">Enter your credentials to access your dashboard.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+
+            <div class="auth-footer">
+                Don't have an account? <a href="/register">Create one</a><br>
+                <a href="/" style="font-weight: 500; font-size: 13px; display: inline-block; margin-top: 8px;">&larr; Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
